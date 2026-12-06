@@ -2681,7 +2681,11 @@ class CompletionClient(UnifiedLLM):
 
         self._normalize_chat_extensions(api_params, effective_model)
         # A per-call structured_output_mode='anthropic' wins over the client's JSON mode.
-        if output_model is not None and self.structured_output == "json_object" and not native_output:
+        if (
+            output_model is not None
+            and self.structured_output == "json_object"
+            and not native_output
+        ):
             api_params["messages"], api_params["response_format"] = _json_object_request(
                 prepared_messages, output_model
             )
@@ -2809,7 +2813,11 @@ class CompletionClient(UnifiedLLM):
 
         self._normalize_chat_extensions(api_params, effective_model)
         # A per-call structured_output_mode='anthropic' wins over the client's JSON mode.
-        if output_model is not None and self.structured_output == "json_object" and not native_output:
+        if (
+            output_model is not None
+            and self.structured_output == "json_object"
+            and not native_output
+        ):
             api_params["messages"], api_params["response_format"] = _json_object_request(
                 prepared_messages, output_model
             )
