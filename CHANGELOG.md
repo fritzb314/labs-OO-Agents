@@ -261,6 +261,12 @@ to follow semantic versioning.
   current versions and mcp stays on 1.x (1.30+) until NOOA is adapted to their
   newer releases: with them, opaque provider reasoning state reaches exported
   OTLP spans and MCP tool-level errors are no longer raised.
+- `CompletionClient` accepts `structured_output: json_object` (per model in
+  `llm_config.yaml`, or as a client argument) for endpoints that reject a
+  `json_schema` response_format, such as DeepSeek chat and reasoner ("This
+  response_format type is unavailable now"). PredictStrategy then sends JSON
+  mode with the return type's schema as a final system message, and still
+  validates and retries client-side. The default stays `json_schema`.
 - Prompt inspection (`print_prompt()` and `build_prompt_data()`) now applies
   method-level truncation overrides for CodeAct and PurePython, matching runtime
   prefill rendering. Both strategies now use the resolved runtime settings for

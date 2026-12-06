@@ -576,6 +576,7 @@ def client_from_config(
         "structured_output_mode",
         "output_config",
         "media_inputs",
+        "structured_output",
     ):
         if key == "base_url" and endpoint_override is not None:
             continue
